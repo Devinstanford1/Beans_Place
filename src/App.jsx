@@ -32,6 +32,8 @@
 /* --- YOUR IMPORTS GO HERE --- */
 import { useMemo, useState, useEffect } from "react";
 
+import NavBar from "./components/NavBar";
+
 
 
 // STEP 2: Create and export the App component
@@ -57,68 +59,68 @@ import { useMemo, useState, useEffect } from "react";
 // for the navigation links in the NavBar.
 
 /* --- YOUR COMPONENT CODE GOES HERE --- */
-const productCatalog = [
-    {
-        id: 1,
-        name: "",
-        origin: "",
-        price: ,
-        roast: "",
-        notes: "",
-        image: ,
-        badge: ""
-    },
-    {
-        id: 2,
-        name: "",
-        origin: "",
-        price: ,
-        roast: "",
-        notes: "",
-        image: ,
-        badge: ""
-    },
-    {
-        id: 3,
-        name: "",
-        origin: "",
-        price: ,
-        roast: "",
-        notes: "",
-        image: ,
-        badge: ""
-    },
-    {
-        id: 4,
-        name: "",
-        origin: "",
-        price: ,
-        roast: "",
-        notes: "",
-        image: ,
-        badge: ""
-    },
-    {
-        id: 5,
-        name: "",
-        origin: "",
-        price: ,
-        roast: "",
-        notes: "",
-        image: ,
-        badge: ""
-    },
-    {
-        id: 6,
-        name: "",
-        origin: "",
-        price: ,
-        roast: "",
-        notes: "",
-        image: ,
-        badge: ""
-    },
-];
+// const productCatalog = [
+//     {
+//         id: 1,
+//         name: "",
+//         origin: "",
+//         price: ,
+//         roast: "",
+//         notes: "",
+//         image: ,
+//         badge: ""
+//     },
+//     {
+//         id: 2,
+//         name: "",
+//         origin: "",
+//         price: ,
+//         roast: "",
+//         notes: "",
+//         image: ,
+//         badge: ""
+//     },
+//     {
+//         id: 3,
+//         name: "",
+//         origin: "",
+//         price: ,
+//         roast: "",
+//         notes: "",
+//         image: ,
+//         badge: ""
+//     },
+//     {
+//         id: 4,
+//         name: "",
+//         origin: "",
+//         price: ,
+//         roast: "",
+//         notes: "",
+//         image: ,
+//         badge: ""
+//     },
+//     {
+//         id: 5,
+//         name: "",
+//         origin: "",
+//         price: ,
+//         roast: "",
+//         notes: "",
+//         image: ,
+//         badge: ""
+//     },
+//     {
+//         id: 6,
+//         name: "",
+//         origin: "",
+//         price: ,
+//         roast: "",
+//         notes: "",
+//         image: ,
+//         badge: ""
+//     },
+// ];
 
 export default function App() {
     const [cartOpen, setCartOpen] = useState(false);
@@ -185,7 +187,14 @@ export default function App() {
 
 
             {/* NAVBAR */}
-
+            <NavBar 
+                toggleCart={toggleCart}
+                cartCount={cartCount}
+                theme={theme}
+                onToggleTheme={() =>
+                    setTheme((current) => (current === "light" ? "dark" : "light"))
+                }
+            />
 
             {/* HERO */}
             <section className="hero bg-hero">
